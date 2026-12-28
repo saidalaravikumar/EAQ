@@ -1,0 +1,5 @@
+import matplotlib as mpl; mpl.use('Agg'); import matplotlib.pyplot as plt
+mpl.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans'], 'font.size': 8, 'axes.linewidth': .8, 'axes.grid': True, 'grid.color': '#d9d9d9', 'grid.linewidth': .6, 'axes.axisbelow': True, 'legend.frameon': False, 'legend.fontsize': 7.5, 'xtick.direction': 'out', 'ytick.direction': 'out', 'lines.linewidth': 1.5, 'lines.markersize': 4.5, 'pdf.fonttype': 42, 'mathtext.fontset': 'custom', 'mathtext.rm': 'Liberation Sans', 'mathtext.it': 'Liberation Sans:italic', 'axes.titlesize': 8, 'xtick.minor.visible': False, 'ytick.minor.visible': False})
+C = {'Saliency': '#D55E00', 'IG': '#0072B2', 'Grad-CAM': '#009E73', 'Occlusion': '#CC79A7', 'GradxInput': '#E69F00'}
+S = {'Saliency': dict(marker='o', ls='-'), 'IG': dict(marker='s', ls='--'), 'Grad-CAM': dict(marker='^', ls='-'), 'Occlusion': dict(marker='D', ls='-.'), 'GradxInput': dict(marker='v', ls=':')}
+def st(k): return dict(color=C[k], label={'GradxInput': 'Grad. × input'}.get(k, k), **S[k])
